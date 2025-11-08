@@ -1,5 +1,5 @@
 /*
-	Copyright (c) 2022 Skyflow, Inc. 
+Copyright (c) 2022 Skyflow, Inc.
 */
 package client
 
@@ -13,5 +13,8 @@ import (
 
 func Init(configuration common.Configuration) Client {
 	logger.Info(fmt.Sprintf(messages.INITIALIZING_SKYFLOW_CLIENT, clientTag))
-	return Client{configuration}
+	return Client{
+		tokenUtils:    &TokenUtils{},
+		configuration: configuration,
+	}
 }

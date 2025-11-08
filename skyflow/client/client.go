@@ -18,11 +18,10 @@ import (
 
 type Client struct {
 	configuration common.Configuration
+	tokenUtils    *TokenUtils
 }
 
 var clientTag = "Client"
-
-var tokenUtils TokenUtils
 
 func (client *Client) Insert(records map[string]interface{}, options ...common.InsertOptions) (common.InsertRecords, *errors.SkyflowError) {
 	var tempOptions common.InsertOptions
@@ -43,7 +42,7 @@ func (client *Client) Insert(records map[string]interface{}, options ...common.I
 		logger.Error(fmt.Sprintf(messages.MISSING_TOKENPROVIDER, clientTag))
 		return common.InsertRecords{}, errors.NewSkyflowError(errors.ErrorCodesEnum(errors.SdkErrorCode), fmt.Sprintf(messages.MISSING_TOKENPROVIDER, clientTag))
 	}
-	token, err := tokenUtils.getBearerToken(client.configuration.TokenProvider)
+	token, err := client.tokenUtils.getBearerToken(client.configuration.TokenProvider)
 	if err != nil {
 		return common.InsertRecords{}, err
 	}
@@ -77,7 +76,7 @@ func (client *Client) Detokenize(records map[string]interface{}, options ...comm
 		logger.Error(fmt.Sprintf(messages.MISSING_TOKENPROVIDER, clientTag))
 		return common.DetokenizeRecords{}, errors.NewSkyflowError(errors.ErrorCodesEnum(errors.SdkErrorCode), fmt.Sprintf(messages.MISSING_TOKENPROVIDER, clientTag))
 	}
-	token, err := tokenUtils.getBearerToken(client.configuration.TokenProvider)
+	token, err := client.tokenUtils.getBearerToken(client.configuration.TokenProvider)
 	if err != nil {
 		return common.DetokenizeRecords{}, err
 	}
@@ -109,7 +108,7 @@ func (client *Client) GetById(records map[string]interface{}, options ...common.
 		logger.Error(fmt.Sprintf(messages.MISSING_TOKENPROVIDER, clientTag))
 		return common.GetByIdRecords{}, errors.NewSkyflowError(errors.ErrorCodesEnum(errors.SdkErrorCode), fmt.Sprintf(messages.MISSING_TOKENPROVIDER, clientTag))
 	}
-	token, err := tokenUtils.getBearerToken(client.configuration.TokenProvider)
+	token, err := client.tokenUtils.getBearerToken(client.configuration.TokenProvider)
 	if err != nil {
 		return common.GetByIdRecords{}, err
 	}
@@ -141,7 +140,7 @@ func (client *Client) Get(records map[string]interface{}, options ...common.GetO
 		logger.Error(fmt.Sprintf(messages.MISSING_TOKENPROVIDER, clientTag))
 		return common.GetRecords{}, errors.NewSkyflowError(errors.ErrorCodesEnum(errors.SdkErrorCode), fmt.Sprintf(messages.MISSING_TOKENPROVIDER, clientTag))
 	}
-	token, err := tokenUtils.getBearerToken(client.configuration.TokenProvider)
+	token, err := client.tokenUtils.getBearerToken(client.configuration.TokenProvider)
 	if err != nil {
 		return common.GetRecords{}, err
 	}
@@ -176,7 +175,7 @@ func (client *Client) InvokeConnection(connectionConfig common.ConnectionConfig)
 		logger.Error(fmt.Sprintf(messages.MISSING_TOKENPROVIDER, clientTag))
 		return nil, errors.NewSkyflowError(errors.ErrorCodesEnum(errors.SdkErrorCode), fmt.Sprintf(messages.MISSING_TOKENPROVIDER, clientTag))
 	}
-	token, err := tokenUtils.getBearerToken(client.configuration.TokenProvider)
+	token, err := client.tokenUtils.getBearerToken(client.configuration.TokenProvider)
 	if err != nil {
 		return nil, err
 	}
